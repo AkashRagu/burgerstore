@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burger Palace - Gourmet Burgers & More</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    sans: ["Inter", "system-ui", "sans-serif"],
+                }
+            },
+        }
+    };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --background: hsl(30 60% 98%);
+            --foreground: hsl(20 14% 15%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(20 14% 15%);
+            --primary: hsl(0 84% 60%);
+            --primary-foreground: hsl(0 0% 100%);
+            --secondary: hsl(45 93% 47%);
+            --secondary-foreground: hsl(20 14% 15%);
+            --muted: hsl(30 40% 96%);
+            --muted-foreground: hsl(30 8% 45%);
+            --accent: hsl(30 81% 56%);
+            --accent-foreground: hsl(0 0% 100%);
+            --destructive: hsl(0 84% 60%);
+            --destructive-foreground: hsl(0 0% 100%);
+            --border: hsl(30 40% 90%);
+            --input: hsl(30 40% 90%);
+            --ring: hsl(0 84% 60%);
+            --radius: 8px;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.4));
+        }
+
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-2px);
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground smooth-scroll">
+    <!-- @COMPONENT: Header Navigation -->
+    <header class="bg-card shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-hamburger text-primary text-2xl"></i>
+                    <h1 class="text-2xl font-bold text-primary">Burger Palace</h1>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-foreground hover:text-primary transition-colors font-medium">Home</a>
+                    <a href="#menu" class="text-foreground hover:text-primary transition-colors font-medium">Menu</a>
+                    <a href="#about" class="text-foreground hover:text-primary transition-colors font-medium">About</a>
+                    <a href="#contact" class="text-foreground hover:text-primary transition-colors font-medium">Contact</a>
+                    <button class="cta-button text-primary-foreground px-6 py-2 rounded-full font-semibold">
+                        Order Now
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-foreground">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+    <!-- @END_COMPONENT: Header Navigation -->
+
+    <!-- @COMPONENT: Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center hero-section" style="background-image: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080'); background-size: cover; background-position: center;">
+        <!-- A mouth-watering gourmet burger with perfectly melted cheese and fresh lettuce on a sesame bun -->
+        <div class="text-center text-white z-10 max-w-4xl mx-auto px-4">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                Crafted to <span class="text-secondary">Perfection</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto leading-relaxed">
+                Experience the ultimate burger journey with our premium ingredients and signature recipes
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="cta-button text-primary-foreground px-8 py-4 rounded-full text-lg font-semibold">
+                    <i class="fas fa-utensils mr-2"></i>Order Online
+                </button>
+                <button class="border-2 border-white text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white hover:text-foreground transition-all">
+                    <i class="fas fa-map-marker-alt mr-2"></i>Find Location
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Hero Section -->
+
+    <!-- @COMPONENT: Featured Items -->
+    <section class="py-20 bg-muted">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Our Signature Creations</h2>
+                <p class="text-xl text-muted-foreground max-w-2xl mx-auto">
+                    Handcrafted burgers that have made us legendary in the neighborhood
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Featured Item 1 -->
+                <div class="bg-card rounded-xl shadow-lg overflow-hidden menu-item">
+                    <!-- A perfectly grilled gourmet burger with bacon, cheese, and fresh vegetables -->
+                    <img src="https://pixabay.com/get/gb681c020f0e050de83b97fff4b12480381d489f99bafda36826550deba3a6972d1600a73846a65e32386115cca6c3b773a060d9613c9f4f3a7ad8c485c8ba2c0_1280.jpg" alt="Palace Classic Burger" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">Palace Classic</h3>
+                        <p class="text-muted-foreground mb-4">
+                            Our signature beef patty with aged cheddar, crispy bacon, lettuce, tomato, and our secret sauce
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-primary">$14.99</span>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Item 2 -->
+                <div class="bg-card rounded-xl shadow-lg overflow-hidden menu-item">
+                    <!-- A gourmet cheeseburger with multiple cheese layers and premium toppings -->
+                    <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" alt="Triple Cheese Deluxe" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">Triple Cheese Deluxe</h3>
+                        <p class="text-muted-foreground mb-4">
+                            Three premium cheeses melted to perfection with caramelized onions and truffle aioli
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-primary">$16.99</span>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Item 3 -->
+                <div class="bg-card rounded-xl shadow-lg overflow-hidden menu-item">
+                    <!-- A gourmet BBQ burger with smoky sauce and crispy onion rings -->
+                    <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" alt="BBQ Smokehouse" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">BBQ Smokehouse</h3>
+                        <p class="text-muted-foreground mb-4">
+                            Smoky BBQ sauce, crispy onion rings, and pulled pork on our juicy beef patty
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-primary">$17.99</span>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Featured Items -->
+
+    <!-- @COMPONENT: Full Menu Section -->
+    <section id="menu" class="py-20 bg-background">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Complete Menu</h2>
+                <p class="text-xl text-muted-foreground">
+                    From classic burgers to gourmet creations and perfect sides
+                </p>
+            </div>
+
+            <!-- Menu Categories -->
+            <div class="max-w-6xl mx-auto">
+                <!-- Burgers Section -->
+                <div class="mb-16">
+                    <h3 class="text-3xl font-bold mb-8 text-center">🍔 Gourmet Burgers</h3>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- @MAP: burgerItems.map(item => ( -->
+                        <div class="bg-card rounded-lg shadow-md overflow-hidden menu-item">
+                            <!-- A juicy beef burger with fresh lettuce and tomato -->
+                            <img src="https://images.unsplash.com/photo-1551782450-17144efb9c50?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=250" alt="Classic Beef" class="w-full h-48 object-cover">
+                            <div class="p-4">
+                                <h4 class="text-lg font-semibold mb-2">Classic Beef</h4>
+                                <p class="text-sm text-muted-foreground mb-3">
+                                    Fresh ground beef, lettuce, tomato, onion, pickles
+                                </p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-lg font-bold text-primary">$12.99</span>
+                                    <button class="text-primary hover:text-red-700">
+                                        <i class="fas fa-plus-circle text-xl"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-card rounded-lg shadow-md overflow-hidden menu-item">
+                            <!-- A gourmet chicken burger with herbs and vegetables -->
+                            <img src="https://images.unsplash.com/photo-1520072959219-c595dc870360?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=250" alt="Chicken Supreme" class="w-full h-48 object-cover">
+                            <div class="p-4">
+                                <h4 class="text-lg font-semibold mb-2">Chicken Supreme</h4>
+                                <p class="text-sm text-muted-foreground mb-3">
+                                    Grilled chicken breast, avocado, swiss cheese
+                                </p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-lg font-bold text-primary">$13.99</span>
+                                    <button class="text-primary hover:text-red-700">
+                                        <i class="fas fa-plus-circle text-xl"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-card rounded-lg shadow-md overflow-hidden menu-item">
+                            <!-- A vegetarian burger with fresh vegetables and plant-based patty -->
+                            <img src="https://pixabay.com/get/g9286f300d93747251ffcd8033551393e39d9b7e7b68f12bf6dbf01e7d774e219808c11e708bbc71ae1eec5b34b64efc5d80af41353d41b4fb2d9799fa16edf11_1280.jpg" alt="Veggie Delight" class="w-full h-48 object-cover">
+                            <div class="p-4">
+                                <h4 class="text-lg font-semibold mb-2">Veggie Delight</h4>
+                                <p class="text-sm text-muted-foreground mb-3">
+                                    Plant-based patty, mushrooms, peppers, hummus
+                                </p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-lg font-bold text-primary">$11.99</span>
+                                    <button class="text-primary hover:text-red-700">
+                                        <i class="fas fa-plus-circle text-xl"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                </div>
+
+                <!-- Sides Section -->
+                <div class="mb-16">
+                    <h3 class="text-3xl font-bold mb-8 text-center">🍟 Sides & Appetizers</h3>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-card rounded-lg shadow-md overflow-hidden menu-item">
+                            <!-- Golden crispy french fries in a serving basket -->
+                            <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200" alt="Classic Fries" class="w-full h-32 object-cover">
+                            <div class="p-4">
+                                <h4 class="font-semibold mb-2">Classic Fries</h4>
+                                <div class="flex justify-between items-center">
+                                    <span class="font-bold text-primary">$4.99</span>
+                                    <button class="text-primary"><i class="fas fa-plus-circle"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-card rounded-lg shadow-md overflow-hidden menu-item">
+                            <!-- Crispy onion rings with golden breading -->
+                            <img src="https://images.unsplash.com/photo-1639024471283-03518883512d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200" alt="Onion Rings" class="w-full h-32 object-cover">
+                            <div class="p-4">
+                                <h4 class="font-semibold mb-2">Onion Rings</h4>
+                                <div class="flex justify-between items-center">
+                                    <span class="font-bold text-primary">$5.99</span>
+                                    <button class="text-primary"><i class="fas fa-plus-circle"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-card rounded-lg shadow-md overflow-hidden menu-item">
+                            <!-- A plate of buffalo chicken wings with celery sticks -->
+                            <img src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200" alt="Buffalo Wings" class="w-full h-32 object-cover">
+                            <div class="p-4">
+                                <h4 class="font-semibold mb-2">Buffalo Wings</h4>
+                                <div class="flex justify-between items-center">
+                                    <span class="font-bold text-primary">$8.99</span>
+                                    <button class="text-primary"><i class="fas fa-plus-circle"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-card rounded-lg shadow-md overflow-hidden menu-item">
+                            <!-- A serving of loaded nachos with cheese and toppings -->
+                            <img src="https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200" alt="Loaded Nachos" class="w-full h-32 object-cover">
+                            <div class="p-4">
+                                <h4 class="font-semibold mb-2">Loaded Nachos</h4>
+                                <div class="flex justify-between items-center">
+                                    <span class="font-bold text-primary">$7.99</span>
+                                    <button class="text-primary"><i class="fas fa-plus-circle"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Beverages Section -->
+                <div class="mb-16">
+                    <h3 class="text-3xl font-bold mb-8 text-center">🥤 Beverages</h3>
+                    <div class="grid md:grid-cols-3 lg:grid-cols-6 gap-4">
+                        <div class="bg-card rounded-lg shadow-md p-4 text-center menu-item">
+                            <i class="fas fa-glass-whiskey text-3xl text-accent mb-2"></i>
+                            <h4 class="font-semibold mb-2">Soft Drinks</h4>
+                            <span class="font-bold text-primary">$2.99</span>
+                        </div>
+                        
+                        <div class="bg-card rounded-lg shadow-md p-4 text-center menu-item">
+                            <i class="fas fa-coffee text-3xl text-accent mb-2"></i>
+                            <h4 class="font-semibold mb-2">Coffee</h4>
+                            <span class="font-bold text-primary">$3.49</span>
+                        </div>
+
+                        <div class="bg-card rounded-lg shadow-md p-4 text-center menu-item">
+                            <i class="fas fa-beer text-3xl text-accent mb-2"></i>
+                            <h4 class="font-semibold mb-2">Craft Beer</h4>
+                            <span class="font-bold text-primary">$5.99</span>
+                        </div>
+
+                        <div class="bg-card rounded-lg shadow-md p-4 text-center menu-item">
+                            <i class="fas fa-glass text-3xl text-accent mb-2"></i>
+                            <h4 class="font-semibold mb-2">Milkshakes</h4>
+                            <span class="font-bold text-primary">$4.99</span>
+                        </div>
+
+                        <div class="bg-card rounded-lg shadow-md p-4 text-center menu-item">
+                            <i class="fas fa-lemon text-3xl text-accent mb-2"></i>
+                            <h4 class="font-semibold mb-2">Fresh Juice</h4>
+                            <span class="font-bold text-primary">$3.99</span>
+                        </div>
+
+                        <div class="bg-card rounded-lg shadow-md p-4 text-center menu-item">
+                            <i class="fas fa-tint text-3xl text-accent mb-2"></i>
+                            <h4 class="font-semibold mb-2">Water</h4>
+                            <span class="font-bold text-primary">$1.99</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Full Menu Section -->
+
+    <!-- @COMPONENT: About Us Section -->
+    <section id="about" class="py-20 bg-muted">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-4xl md:text-5xl font-bold mb-6">Our Story</h2>
+                        <p class="text-lg mb-6 leading-relaxed">
+                            Founded in 2010, Burger Palace started as a small neighborhood joint with a big dream: 
+                            to create the perfect burger experience. Our founders, passionate food enthusiasts, 
+                            believed that great burgers come from great ingredients and even greater care.
+                        </p>
+                        <p class="text-lg mb-6 leading-relaxed">
+                            Today, we source our beef from local farms, bake our buns fresh daily, and hand-cut 
+                            our fries. Every burger is crafted with love and attention to detail that has made 
+                            us a beloved fixture in the community.
+                        </p>
+                        <div class="grid grid-cols-3 gap-4 mt-8">
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-primary mb-2">50k+</div>
+                                <div class="text-sm text-muted-foreground">Happy Customers</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-primary mb-2">12</div>
+                                <div class="text-sm text-muted-foreground">Years of Excellence</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-primary mb-2">25+</div>
+                                <div class="text-sm text-muted-foreground">Menu Items</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:order-first">
+                        <!-- A warm and inviting restaurant interior with wooden tables and modern lighting -->
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=600" alt="Restaurant Interior" class="rounded-xl shadow-lg w-full">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: About Us Section -->
+
+    <!-- @COMPONENT: Location & Hours -->
+    <section class="py-20 bg-background">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4">Visit Us Today</h2>
+                    <p class="text-xl text-muted-foreground">
+                        Come experience the difference that passion makes
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <!-- Location Info -->
+                    <div class="bg-card rounded-xl shadow-lg p-8">
+                        <h3 class="text-2xl font-bold mb-6">Location & Hours</h3>
+                        
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-map-marker-alt text-primary text-xl"></i>
+                                <div>
+                                    <div class="font-semibold">123 Burger Street</div>
+                                    <div class="text-muted-foreground">Downtown, CA 90210</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-phone text-primary text-xl"></i>
+                                <div>
+                                    <div class="font-semibold">(555) 123-BURGER</div>
+                                    <div class="text-muted-foreground">Call for reservations</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-t pt-6">
+                            <h4 class="font-semibold mb-4 text-lg">Operating Hours</h4>
+                            <div class="space-y-2">
+                                <div class="flex justify-between">
+                                    <span>Monday - Thursday</span>
+                                    <span class="font-semibold">11:00 AM - 10:00 PM</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Friday - Saturday</span>
+                                    <span class="font-semibold">11:00 AM - 11:00 PM</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Sunday</span>
+                                    <span class="font-semibold">12:00 PM - 9:00 PM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Restaurant Exterior -->
+                    <div class="space-y-6">
+                        <!-- A modern restaurant exterior with large windows and attractive signage -->
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" alt="Restaurant Exterior" class="rounded-xl shadow-lg w-full">
+                        
+                        <!-- A cozy restaurant interior showing the dining area -->
+                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300" alt="Dining Area" class="rounded-xl shadow-lg w-full">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Location & Hours -->
+
+    <!-- @COMPONENT: Contact Form -->
+    <section id="contact" class="py-20 bg-muted">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4">Get In Touch</h2>
+                    <p class="text-xl text-muted-foreground">
+                        Have questions? Want to book an event? We'd love to hear from you!
+                    </p>
+                </div>
+
+                <div class="bg-card rounded-xl shadow-lg p-8">
+                    <form class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium mb-2">Full Name</label>
+                                <input type="text" id="name" name="name" 
+                                       class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent"
+                                       placeholder="Your name" data-mock="true">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium mb-2">Email Address</label>
+                                <input type="email" id="email" name="email"
+                                       class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent"
+                                       placeholder="your@email.com" data-mock="true">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="phone" class="block text-sm font-medium mb-2">Phone Number</label>
+                            <input type="tel" id="phone" name="phone"
+                                   class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent"
+                                   placeholder="(555) 123-4567" data-mock="true">
+                        </div>
+                        
+                        <div>
+                            <label for="subject" class="block text-sm font-medium mb-2">Subject</label>
+                            <select id="subject" name="subject"
+                                    class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent">
+                                <option value="">Select a topic</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="catering">Catering Services</option>
+                                <option value="events">Private Events</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-sm font-medium mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5"
+                                      class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent"
+                                      placeholder="Tell us how we can help you..." data-mock="true"></textarea>
+                        </div>
+                        
+                        <div class="text-center">
+                            <button type="submit" 
+                                    class="cta-button text-primary-foreground px-8 py-4 rounded-full text-lg font-semibold"
+                                    data-event="click:handleSubmit" 
+                                    data-implementation="Should validate form before submission">
+                                <i class="fas fa-paper-plane mr-2"></i>Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Contact Form -->
+
+    <!-- @COMPONENT: Footer -->
+    <footer class="bg-foreground text-card py-16">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid md:grid-cols-4 gap-8 mb-8">
+                    <!-- Brand -->
+                    <div class="md:col-span-2">
+                        <div class="flex items-center space-x-2 mb-4">
+                            <i class="fas fa-hamburger text-primary text-2xl"></i>
+                            <h3 class="text-2xl font-bold text-card">Burger Palace</h3>
+                        </div>
+                        <p class="text-gray-300 mb-6 max-w-md">
+                            Crafting the perfect burger experience since 2010. Come taste the difference 
+                            that passion and quality ingredients make.
+                        </p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-gray-300 hover:text-primary transition-colors">
+                                <i class="fab fa-facebook-f text-xl"></i>
+                            </a>
+                            <a href="#" class="text-gray-300 hover:text-primary transition-colors">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                            <a href="#" class="text-gray-300 hover:text-primary transition-colors">
+                                <i class="fab fa-twitter text-xl"></i>
+                            </a>
+                            <a href="#" class="text-gray-300 hover:text-primary transition-colors">
+                                <i class="fab fa-yelp text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4 text-card">Quick Links</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#home" class="text-gray-300 hover:text-primary transition-colors">Home</a></li>
+                            <li><a href="#menu" class="text-gray-300 hover:text-primary transition-colors">Menu</a></li>
+                            <li><a href="#about" class="text-gray-300 hover:text-primary transition-colors">About</a></li>
+                            <li><a href="#contact" class="text-gray-300 hover:text-primary transition-colors">Contact</a></li>
+                            <li><a href="#" class="text-gray-300 hover:text-primary transition-colors">Catering</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4 text-card">Contact Info</h4>
+                        <div class="space-y-2 text-gray-300">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-map-marker-alt text-primary"></i>
+                                <span class="text-sm">123 Burger St, Downtown CA</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-phone text-primary"></i>
+                                <span class="text-sm">(555) 123-BURGER</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-envelope text-primary"></i>
+                                <span class="text-sm">hello@burgerpalace.com</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-700 pt-8 text-center">
+                    <p class="text-gray-300">
+                        &copy; 2024 Burger Palace. All rights reserved. | 
+                        <a href="#" class="text-primary hover:underline">Privacy Policy</a> | 
+                        <a href="#" class="text-primary hover:underline">Terms of Service</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        // TODO: Implement smooth scrolling navigation
+        (function() {
+            // Smooth scroll for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // TODO: Implement mobile menu toggle
+            // TODO: Implement form validation and submission
+            // TODO: Implement cart functionality for menu items
+            // TODO: Implement online ordering system integration
+        })();
+    </script>
+</body>
+</html>
